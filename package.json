@@ -1,0 +1,8 @@
+{
+  "name": "nisha-desai-website",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "dev": "python3 build.py && python3 -m http.server 8080"
+  }
+}

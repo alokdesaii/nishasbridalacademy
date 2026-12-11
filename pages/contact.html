@@ -1,0 +1,48 @@
+<!-- Contact & Book · Nisha Desai, Andheri Mumbai | Book bridal makeup and hair, or enquire about academy courses with Nisha Desai in Andheri, Mumbai. -->
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's talk about your day.</h1>
+    <p>Fill this in and it opens WhatsApp with your details ready to send. Or call us directly.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(40px,7vw,100px)">
+    <form class="form" id="enq">
+      <div><label for="n">Name</label><input id="n" name="Name" required minlength="2" maxlength="60" pattern="[A-Za-z .'\-]+" title="Letters only, please" autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" name="Phone" type="tel" required inputmode="tel" maxlength="16" pattern="\+?[0-9 ]{10,15}" title="10-digit mobile number (add country code if outside India)" placeholder="98XXX XXXXX" autocomplete="tel"></div>
+      <div class="full"><label for="t">I'm enquiring about</label>
+        <select id="t" name="Enquiry"><option value="Bridal booking">Bridal booking</option><option value="Party / function makeup">Party / function makeup</option><option value="Academy course">Academy course</option><option value="Something else">Something else</option></select></div>
+      <div><label for="d">Wedding / event date</label><input id="d" name="Date" type="date" max="2099-12-31"></div>
+      <div><label for="c">City</label><input id="c" name="City" maxlength="40" pattern="[A-Za-z .\-]+" title="Letters only, please" autocomplete="address-level2"></div>
+      <div class="full"><label for="m">Message</label><textarea id="m" name="Message" rows="4" maxlength="1000"></textarea></div>
+      <div class="full"><button class="btn solid" type="submit">Send Enquiry</button><p id="msg" role="status" style="margin-top:14px"></p></div>
+    </form>
+    <div class="info">
+      <p><b>Phone &amp; WhatsApp</b><a href="tel:+919892477399">+91 98924 77399</a></p>
+      <p><b>Email</b><a href="mailto:nishadesai.in@gmail.com">nishadesai.in@gmail.com</a></p>
+      <p><b>Instagram</b><a href="https://www.instagram.com/nishasbridalacademy/" target="_blank" rel="noopener">@nishasbridalacademy</a></p>
+      <p><b>Studio</b>Andheri, Mumbai</p>
+      <figure style="aspect-ratio:4/5;overflow:hidden;margin-top:28px"><img style="object-position:top" src="img/contact-bride.jpg" alt="A bride at Nisha's Bridal Academy, Andheri" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:800px){section .wrap[style*="1.4fr"]{grid-template-columns:1fr!important}}</style>
+<script>
+// ponytail: FormSubmit.co emails the enquiry, no backend/account. First submission sends a one-time activation email to the inbox.
+const f = document.getElementById('enq'), msg = document.getElementById('msg');
+// date: today up to 3 years ahead; max also caps the year at 4 digits
+const d = f.Date, t = new Date(); d.min = t.toISOString().slice(0,10); t.setFullYear(t.getFullYear()+3); d.max = t.toISOString().slice(0,10);
+f.Phone.addEventListener('input', () => f.Phone.value = f.Phone.value.replace(/[^0-9+ ]/g, ''));
+if (new URLSearchParams(location.search).get('topic') === 'course') f.Enquiry.value = 'Academy course';
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(f));
+  data._subject = 'New website enquiry: ' + data.Enquiry; data._template = 'table'; data._captcha = 'false';
+  // ponytail: FormSubmit takes ~15s to reply, so thank the visitor at once; keepalive lets the send finish even if they leave the page.
+  fetch('https://formsubmit.co/ajax/nishadesai.in@gmail.com', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json',Accept:'application/json'}, body: JSON.stringify(data)})
+    .catch(() => msg.textContent = 'Sorry, something went wrong. Please call or WhatsApp +91 98924 77399.');
+  f.reset(); msg.textContent = 'Thank you! We will get back to you shortly.';
+});
+</script>

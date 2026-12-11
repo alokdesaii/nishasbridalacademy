@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact & Book · Nisha Desai, Andheri Mumbai</title>
+<meta name="description" content="Book bridal makeup and hair, or enquire about academy courses with Nisha Desai in Andheri, Mumbai.">
+<link rel="icon" href="img/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><img src="img/emblem.png" alt=""><span><b>Nisha Desai</b><small>Nisha's Bridal Academy</small></span></a>
+    <ul class="menu"><li><a href="bridal.html">Bridal</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="academy.html">Academy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current=page>Contact</a></li></ul>
+    <a href="contact.html" class="btn solid">Book Now</a>
+    <details class="mnav"><summary>Menu</summary><ul><li><a href="index.html">Home</a></li><li><a href="bridal.html">Bridal</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="academy.html">Academy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current=page>Contact</a></li></ul></details>
+  </div>
+</header>
+<main>
+<section class="phead">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's talk about your day.</h1>
+    <p>Fill this in and it opens WhatsApp with your details ready to send. Or call us directly.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(40px,7vw,100px)">
+    <form class="form" id="enq">
+      <div><label for="n">Name</label><input id="n" name="Name" required minlength="2" maxlength="60" pattern="[A-Za-z .'\-]+" title="Letters only, please" autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" name="Phone" type="tel" required inputmode="tel" maxlength="16" pattern="\+?[0-9 ]{10,15}" title="10-digit mobile number (add country code if outside India)" placeholder="98XXX XXXXX" autocomplete="tel"></div>
+      <div class="full"><label for="t">I'm enquiring about</label>
+        <select id="t" name="Enquiry"><option value="Bridal booking">Bridal booking</option><option value="Party / function makeup">Party / function makeup</option><option value="Academy course">Academy course</option><option value="Something else">Something else</option></select></div>
+      <div><label for="d">Wedding / event date</label><input id="d" name="Date" type="date" max="2099-12-31"></div>
+      <div><label for="c">City</label><input id="c" name="City" maxlength="40" pattern="[A-Za-z .\-]+" title="Letters only, please" autocomplete="address-level2"></div>
+      <div class="full"><label for="m">Message</label><textarea id="m" name="Message" rows="4" maxlength="1000"></textarea></div>
+      <div class="full"><button class="btn solid" type="submit">Send Enquiry</button><p id="msg" role="status" style="margin-top:14px"></p></div>
+    </form>
+    <div class="info">
+      <p><b>Phone &amp; WhatsApp</b><a href="tel:+919892477399">+91 98924 77399</a></p>
+      <p><b>Email</b><a href="mailto:nishadesai.in@gmail.com">nishadesai.in@gmail.com</a></p>
+      <p><b>Instagram</b><a href="https://www.instagram.com/nishasbridalacademy/" target="_blank" rel="noopener">@nishasbridalacademy</a></p>
+      <p><b>Studio</b>Andheri, Mumbai</p>
+      <figure style="aspect-ratio:4/5;overflow:hidden;margin-top:28px"><img style="object-position:top" src="img/contact-bride.jpg" alt="A bride at Nisha's Bridal Academy, Andheri" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<style>@media(max-width:800px){section .wrap[style*="1.4fr"]{grid-template-columns:1fr!important}}</style>
+<script>
+// ponytail: FormSubmit.co emails the enquiry, no backend/account. First submission sends a one-time activation email to the inbox.
+const f = document.getElementById('enq'), msg = document.getElementById('msg');
+// date: today up to 3 years ahead; max also caps the year at 4 digits
+const d = f.Date, t = new Date(); d.min = t.toISOString().slice(0,10); t.setFullYear(t.getFullYear()+3); d.max = t.toISOString().slice(0,10);
+f.Phone.addEventListener('input', () => f.Phone.value = f.Phone.value.replace(/[^0-9+ ]/g, ''));
+if (new URLSearchParams(location.search).get('topic') === 'course') f.Enquiry.value = 'Academy course';
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(f));
+  data._subject = 'New website enquiry: ' + data.Enquiry; data._template = 'table'; data._captcha = 'false';
+  // ponytail: FormSubmit takes ~15s to reply, so thank the visitor at once; keepalive lets the send finish even if they leave the page.
+  fetch('https://formsubmit.co/ajax/nishadesai.in@gmail.com', {method:'POST', keepalive:true, headers:{'Content-Type':'application/json',Accept:'application/json'}, body: JSON.stringify(data)})
+    .catch(() => msg.textContent = 'Sorry, something went wrong. Please call or WhatsApp +91 98924 77399.');
+  f.reset(); msg.textContent = 'Thank you! We will get back to you shortly.';
+});
+</script>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img class="logo" src="img/logo.png" alt="Nisha's Bridal Academy, Makeup &amp; Hair"></div>
+      <div><h4>Explore</h4><ul><li><a href="bridal.html">Bridal</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="academy.html">Academy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current=page>Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+919892477399">+91 98924 77399</a></li><li><a href="mailto:nishadesai.in@gmail.com">nishadesai.in@gmail.com</a></li><li><a href="https://www.instagram.com/nishasbridalacademy/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li>Andheri, Mumbai</li><li>Maharashtra, India</li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 Nisha's Bridal Academy</span><span>Bridal Makeup &amp; Hair · Since 1992</span></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/919892477399" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+</body>
+</html>
